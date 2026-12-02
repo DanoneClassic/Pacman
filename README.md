@@ -1,27 +1,39 @@
 # Pacman_PCC
 
-Tato hra je zjednodušenou verzí Pacmana, jak bylo požadováno v zadání. Hra funguje na 3 vláknech bez externích knihoven v Linuxové konzoli.
+Tato hra je zjednodušenou verzí Pacmana, jak bylo požadováno v zadání. Hra běží na 3 vláknech (vstup, herní logika, vykreslování) bez externích knihoven v konzoli Linuxu nebo macOS.
 
+## Sestavení
+
+Je potřeba překladač s podporou C++17 a CMake 3.16 nebo novější.
+
+```bash
+cmake -S pacman -B build
+```
+
+```bash
+cmake --build build
+```
 
 ## Start
-Spuštění hry probíhá v Linuxové konzoli (pokud obraz není rovný, nastavte velikost konzole na 80*24, protože v některých systémech je pro změnu velikosti konzole vyžadována administrátorská oprávnění, tuto možnost jsem nepřidával).
 
-Při spuštění hry, které probíhá spuštěním spustitelného souboru
+```bash
+./build/pacman_pcc
+```
 
-``
-./pacman_pcc
-``
+Hrací pole má 80×13 znaků, takže stačí běžná velikost konzole 80×24. Terminál musí umět UTF-8 a barvy ANSI.
 
-v adresáři
-
-``
-/build
-``
 ## Instrukce
-Nejprve budete vyzváni k zadání počtu bodů, které je potřeba sesbírat,
-a počtu nepřátel, poté se hra spustí.
 
-Stejně jako v původní hře je potřeba posbírat všechny body a když se hráč dotkne nepřítele, hráč prohraje
+Nejprve budete vyzváni k zadání počtu bodů, které je potřeba sesbírat, a počtu nepřátel (obojí 1–10), poté se hra spustí.
+
+Stejně jako v původní hře je potřeba posbírat všechny body. Když se hráč dotkne nepřítele, prohrává.
+
+| Symbol | Význam |
+|---|---|
+| `●` žlutý | hráč |
+| `▲` červený | nepřítel |
+| `•` bílý | bod |
+| `██` modrý | zeď |
 
 Ovládání hry je pomocí kláves
 - `w` nahoru
@@ -29,13 +41,27 @@ Ovládání hry je pomocí kláves
 - `s` dolů
 - `d` doprava
 
-Klávesa `q` slouží k ukončení hry.
+Hráč pokračuje ve zvoleném směru, dokud nenarazí na zeď. Klávesa `q` (nebo Ctrl-C) hru ukončí.
 
 ## Testování
 
-Ve hře je implementován algoritmus náhodné generace úrovní a umístění nepřátel.
+Pravidla hry a generátor úrovní mají automatické testy:
 
-- Pro rychlé testování všech variant hry mohu doporučit
-nastavit minimální počet nepřátel a maximální počet bodů - pro výhru.
+```bash
+ctest --test-dir build --output-on-failure
+```
 
+Úrovně i rozmístění nepřátel se generují náhodně. Nepřátelé procházejí chodbami a na křižovatkách volí směr náhodně.
+
+- Pro rychlé vyzkoušení výhry doporučuji nastavit minimální počet nepřátel a minimální počet bodů.
 - Pro prohru naopak maximální počet nepřátel.
+
+## Struktura projektu
+
+```
+pacman/
+  src/core/   pravidla hry a generátor úrovní (bez I/O a vláken)
+  src/io/     terminál a vykreslování
+  src/app/    tři vlákna hry a jejich synchronizace
+  tests/      testy jádra
+```

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-02
+
+### Added
+- Prebuilt binaries are attached to every release: Linux x86_64 and a universal macOS build (Apple Silicon and Intel, macOS 11+).
+- GitHub Actions workflow that builds and tests the game on Linux and macOS for every push and pull request.
+
 ## 1.0.0 — 2026-12-02
 
 First tagged release: a rewrite of the original prototype.

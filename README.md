@@ -2,6 +2,16 @@
 
 Tato hra je zjednodušenou verzí Pacmana, jak bylo požadováno v zadání. Hra běží na 3 vláknech (vstup, herní logika, vykreslování) bez externích knihoven v konzoli Linuxu nebo macOS.
 
+## Stažení
+
+Hotové binárky pro Linux (x86_64) a macOS (Apple Silicon i Intel) jsou přiložené ke každému vydání na stránce [Releases](https://github.com/DanoneClassic/Pacman/releases).
+
+Na macOS je po stažení přes prohlížeč potřeba zrušit karanténu, jinak systém nepodepsaný program nespustí:
+
+```bash
+xattr -d com.apple.quarantine pacman_pcc
+```
+
 ## Sestavení
 
 Je potřeba překladač s podporou C++17 a CMake 3.16 nebo novější.
